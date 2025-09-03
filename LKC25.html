@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKC 2025 — SoloQ Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:#f7c948;
+  --accent-border:#ffd700;
+  --secondary:#8e44ad;
+  --muted:#c0c4d0;
+  --highlight:#d9a61a;
+  --card:rgba(15,17,36,0.85);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Roboto', sans-serif;color:#e6eef8;scroll-behavior:smooth;background:#0b0c1b;}
+.container{max-width:1200px;margin:0 auto;padding:20px;}
+
+/* Logo LKC 2025 épico */
+.logo{
+  font-family:'Cinzel', serif;
+  font-size:70px;
+  font-weight:900;
+  color:var(--accent);
+  text-align:center;
+  margin-bottom:30px;
+  text-shadow:0 0 15px #f7c948,0 0 25px #ffd700,0 0 40px #fff;
+  border:3px solid var(--accent-border);
+  padding:10px 20px;
+  border-radius:20px;
+  display:inline-block;
+  background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,255,255,0.05));
+}
+
+/* Secciones */
+.section{
+  margin:60px 0;
+  padding:60px 40px;
+  border-radius:20px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  color:#fff;
+}
+.section::before{
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  border-radius:20px;
+  z-index:0;
+}
+.section-content{position:relative; z-index:1; text-align:center;}
+.section h2{
+  font-family:'Cinzel', serif;
+  font-size:36px;
+  color:var(--accent);
+  margin-bottom:20px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.8);
+}
+.section p{
+  font-size:18px;
+  color:#ddd;
+  line-height:1.6;
+}
+
+/* Grid Cards */
+.grid{display:grid;gap:25px;margin-top:30px;}
+.grid.columns-3{grid-template-columns:repeat(3,1fr);}
+.card{
+  background:var(--card);
+  border:1px solid rgba(247,201,72,0.2);
+  padding:20px;
+  border-radius:16px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+}
+.card:hover{
+  transform: translateY(-8px);
+  box-shadow:0 10px 25px rgba(247,201,72,0.7);
+}
+.card h3{
+  font-family:'Cinzel', serif;
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.prize{
+  font-size:24px;
+  font-weight:900;
+  color:var(--highlight);
+  margin-bottom:10px;
+}
+.meta{
+  font-size:14px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* Reglas */
+.rules .rule{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border-left:3px solid var(--secondary);
+  padding-left:12px;
+  margin-bottom:12px;
+}
+
+/* Botones interactivos */
+.cta{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:25px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:12px 18px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:linear-gradient(180deg,rgba(255,255,255,0.05),transparent);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px rgba(247,201,72,0.7);
+}
+.btn.primary{
+  background:linear-gradient(180deg,#f7c948,#d9a61a);
+  color:#101229;
+  border:none;
+}
+
+/* Participantes */
+.participants{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.participant{
+  background:linear-gradient(90deg,rgba(247,201,72,0.05),transparent);
+  border:1px solid rgba(247,201,72,0.15);
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:700;
+  color:var(--accent);
+  box-shadow:0 2px 12px rgba(0,0,0,0.5);
+  transition:0.2s;
+}
+.participant:hover{
+  transform:scale(1.05);
+}
+.participant a{color:var(--accent); text-decoration:none;}
+
+/* Footer */
+footer{
+  margin-top:50px;
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* Animaciones */
+[data-animate]{
+  opacity:0;
+  transform:translateY(20px);
+  transition: all 0.6s ease-out;
+}
+[data-animate].visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Toggle reglas y frases */
+#moreRules, #moreQuotes, #moreStats{display:none; margin-top:15px; text-align:left; color:#ddd;}
+@media(max-width:768px){
+  .grid.columns-3{grid-template-columns:1fr;}
+  .cta{flex-direction:column;}
+  .section h2{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo" data-animate>LKC 2025</div>
+
+  <!-- Motivacional inicial -->
+  <section class="section" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>"Invocadores, que vuestra gloria comience"</h2>
+      <p>Cada partida cuenta. Sube tu cuenta a nivel 30 con bots de introducción.</p>
+      <p>Inicio del torneo: <strong>Diciembre 2025</strong>. Todos empezaremos en Bronce.</p>
+      <p>El torneo <strong>solo iniciará cuando 10 participantes confirmen</strong>. ¡Motívate y confirma tu lugar!</p>
+    </div>
+  </section>
+
+  <!-- Premios -->
+  <section class="section" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>Premios Épicos</h2>
+      <div class="grid columns-3">
+        <div class="card">
+          <h3>🥇 1° Lugar</h3>
+          <div class="prize">4500 RP</div>
+          <p class="meta">Recompensa para el mejor jugador al final del periodo.</p>
+        </div>
+        <div class="card">
+          <h3>🥈 2° Lugar</h3>
+          <div class="prize">2800 RP</div>
+          <p class="meta">Segundo lugar del challenge.</p>
+        </div>
+        <div class="card">
+          <h3>🥉 3° Lugar</h3>
+          <div class="prize">1380 RP</div>
+          <p class="meta">Tercer puesto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reglas -->
+  <section class="section rules" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>Reglas Esenciales</h2>
+      <div class="rule"><strong>1.</strong> Cada jugador debe subir su propia cuenta a nivel 30 con bots de introducción.</div>
+      <div class="rule"><strong>2.</strong> Cola Solo/Duo; <u>prohibido dúo</u>.</div>
+      <div class="rule"><strong>3.</strong> Baneos de chat no eliminan del torneo; solo expulsión por 14 días de mala conducta.</div>
+      <div class="rule"><strong>4.</strong> No compartir cuentas ni boosteo.</div>
+      <div class="rule"><strong>5.</strong> Mínimo 10 participantes para iniciar torneo.</div>
+      <div class="rule"><strong>6.</strong> Mínimo 20 partidas ranked verificadas en <strong>op.gg</strong>.</div>
+      <button class="btn" onclick="toggleRules()">Ver más reglas</button>
+      <div id="moreRules">
+        <p>Se actualizarán logros: Primera Pentakill, Mejor KDA, Mejor jugador del rol.</p>
+        <p>Podrás acceder al <strong>op.gg</strong> de cada jugador con un click para ver progreso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Participantes -->
+  <section class="section" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>Participantes</h2>
+      <div class="participants">
+        <div class="participant"><a href="#">Jugador1</a></div>
+        <div class="participant"><a href="#">Jugador2</a></div>
+        <div class="participant"><a href="#">Jugador3</a></div>
+        <div class="participant"><a href="#">Jugador4</a></div>
+        <div class="participant"><a href="#">Jugador5</a></div>
+      </div>
+      <div class="cta">
+        <button class="btn primary">Confirmar participación</button>
+        <button class="btn" onclick="toggleQuotes()">Frases motivadoras</button>
+      </div>
+      <div id="moreQuotes">
+        <p>"No hay destino más glorioso que la victoria" — Aatrox</p>
+        <p>"El mundo cambiará, con cada batalla" — Jhin</p>
+        <p>"La luz guiará a los fuertes" — Leona</p>
+        <p>"Solo los valientes desafían la oscuridad" — Darius</p>
+        <p>"El acero y la magia determinan la gloria" — Ryze</p>
+        <p>"Cada muerte es una lección, cada victoria un honor" — Katarina</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Logros -->
+  <section class="section" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>Logros y Estadísticas</h2>
+      <div class="grid columns-3">
+        <div class="card">
+          <h3>MVP</h3>
+          <p class="meta">Jugador 1</p>
+          <button class="btn" onclick="toggleStats('mvp')">Ver más</button>
+          <div id="mvp" style="display:none; color:#ddd;">
+            <p>LP actual: 0</p>
+            <p>Partidas jugadas: 0</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mejor KDA</h3>
+          <p class="meta">Jugador 1</p>
+          <button class="btn" onclick="toggleStats('kda')">Ver más</button>
+          <div id="kda" style="display:none; color:#ddd;">
+            <p>KDA promedio: 0</p>
+            <p>Partidas jugadas: 0</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mejor jugador del rol</h3>
+          <p class="meta">Jugador 1</p>
+          <button class="btn" onclick="toggleStats('rol')">Ver más</button>
+          <div id="rol" style="display:none; color:#ddd;">
+            <p>LP actual: 0</p>
+            <p>Partidas jugadas: 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motivacional final -->
+  <section class="section" style="background-image:url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Leona_0.jpg');" data-animate>
+    <div class="section-content">
+      <h2>"¡Que la victoria sea tuya, invocador!"</h2>
+      <p>La aventura apenas comienza. Cada partida te acerca más a la gloria y al reconocimiento.</p>
+    </div>
+  </section>
+
+  <footer data-animate>
+    © 2025 LKC — LK Challenge 2025 SoloQ Challenge. No afiliado a Riot Games.
+  </footer>
+</div>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+  });
+},{threshold:0.2});
+document.querySelectorAll('[data-animate]').forEach(el=>observer.observe(el));
+
+// Toggle reglas
+function toggleRules(){const more=document.getElementById('moreRules');more.style.display=(more.style.display==='block'?'none':'block');}
+// Toggle frases
+function toggleQuotes(){const more=document.getElementById('moreQuotes');more.style.display=(more.style.display==='block'?'none':'block');}
+// Toggle stats
+function toggleStats(id){const more=document.getElementById(id);more.style.display=(more.style.display==='block'?'none':'block');}
+</script>
+
+</body>
+</html>
